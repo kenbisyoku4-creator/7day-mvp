@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RICA 収益試算と講座募集資料</title>
+<link rel="stylesheet" href="/admin/revenue.css"><script src="/admin/revenue.js" defer></script><body>
+<nav><a href="/admin">無料相談の申込一覧へ</a></nav><h1>RICA 収益試算と講座募集資料</h1>
+<p>みんなのマネサポ合同会社の内部検討用。noteの売上は試算の対象外。価格・件数・費用は仮定です。</p>
+
+<section><h2>月次実績</h2>
+<p>無料相談の一覧と照合し、講座分の件数と実際の入金額を入力します。集計値はこのブラウザに保存します。</p>
+<form id="actuals">
+<div class="fields">
+<label>対象月<input name="month" type="month" required></label>
+<label>講座の申込件数<input name="applications" type="number" min="0" step="1" required value="0"></label>
+<label>講座の入金件数<input name="paid" type="number" min="0" step="1" required value="0"></label>
+<label>講座の入金額（円）<input name="workshop" type="number" min="0" step="1" required value="0"></label>
+<label>既存講師業の入金額（円）<input name="existing" type="number" min="0" step="1" required value="0"></label>
+</div><p><button type="submit">この月の実績を保存</button></p>
+</form>
+<p id="actual-status" role="status"></p>
+</section>
+<section><h2>月次の売上シミュレーション</h2>
+<p>売上目標は月100万円。既存講師業は、会社に入る報酬を1件あたりの単価として入力します。現在の報酬実績が未確認のため初期値は0円です。</p>
+<label>ケース<select id="scenario"><option>初回の有料検証</option><option>月2回の開催</option><option>月4回の開催</option></select></label>
+<div class="fields">
+<label>受講料（円／人）<input id="price" type="number" min="0" value="5500"></label>
+<label>入金済み参加者（人／回）<input id="seats" type="number" min="0" value="4"></label>
+<label>開催回数（回／月）<input id="sessions" type="number" min="0" value="1"></label>
+<label>決済手数料の仮定（%）<input id="fee" type="number" min="0" max="100" step=".1" value="4"></label>
+<label>直接費（円／開催）<input id="cost" type="number" min="0" value="1000"></label>
+<label>準備・開催・事務（時間／回）<input id="hours" type="number" min="0" step=".25" value="3"></label>
+<label>既存講師業の報酬（円／件）<input id="commission" type="number" min="0" value="0"></label>
+<label>既存講師業の報酬確定件数（月）<input id="cases" type="number" min="0" value="0"></label>
+</div>
+<dl aria-live="polite">
+<dt>講座の月商</dt><dd id="workshop"></dd>
+<dt>講座の直接費控除後</dt><dd id="net"></dd>
+<dt>講座の時間あたり直接費控除後</dt><dd id="hourly"></dd>
+<dt>既存講師業の月商</dt><dd id="existing"></dd>
+<dt>２事業の合計月商</dt><dd id="total"></dd>
+<dt>月商100万円までの差額</dt><dd id="gap"></dd>
+</dl><p>差し引く費用は講座の決済手数料と直接費のみ。税金・共通経費・リカ自身の人件費は未反映。時間あたりの数字は講座だけで算出します。決済手数料は仮置きで、契約条件を示すものではありません。</p></section>
+<section><h2>初回募集に使える原稿</h2>
+<blockquote><h3>50代からの「人生に投資する」75分ワークショップ</h3>
+<p>これからの自分に、何にお金を使いたい？ 何に時間を使いたい？</p>
+<p>仕事や家族のことを優先していると、自分がしたいことは後回しになりがちです。この75分では、お金・時間・学びの３つから、これからの暮らしで大切にしたいことを整理します。最後に、今週できる行動を一つ決めて持ち帰ります。</p>
+<p>たとえば、学んでみたいことに週30分あける。ずっと会いたかった人に連絡する。自分のために使いたいお金を紙に書き出す。今の暮らしでできる一歩を考えてみませんか。</p>
+<p>オンライン75分／定員6名／参加費5,500円（予定）<br>開催日時［記入］　お申し込み［リンク］</p></blockquote>
+<h3>75分の進行</h3><ol><li>10分　お金・時間・学びのうち、いま見直したいものを選ぶ。</li><li>20分　半年後に増やしたい時間と、今それを後回しにしている理由を書く。</li><li>20分　取り組みたいことを２つ挙げ、それぞれの費用・必要時間・最初の一歩を比べる。</li><li>20分　今週やる行動を一つ選び、いつ・何をするか決める。</li><li>5分　事後アンケート。「今週やることは決まった？」「どこで迷った？」の２問。</li></ol>
+<p><strong>当日使う記入欄</strong>　半年後に増やしたい時間＿＿／今の障害＿＿／候補Aと必要な時間・費用＿＿／候補Bと必要な時間・費用＿＿／今週の一歩と実行する日＿＿</p></section>
+<section><h2>最初の30日で見る数字</h2><ol><li>1週目　自社で案内できる読者・知人など15人を想定し、告知先と開催候補日を決める。</li><li>2週目　案内数、問い合わせ数、申込数、入金数を記録。4人の入金を初回の検証目標に置く。</li><li>3週目　開催し、今週の行動を決めて帰れた人数と、準備・本番・事務の実時間を記録する。</li><li>4週目　4人以上の入金があり、参加者の75%以上が行動を決められ、運営が3時間程度で収まれば同じ条件で再募集を検討。届かなければ、集客・内容・運営のどこで詰まったかに応じて1点だけ変える。</li></ol>
+<p>1回・4人の試算は月商22,000円、直接費控除後20,120円。月2回・各6人で月商66,000円、月4回・各6人で月商132,000円。入金実績と運営時間を得てから、教材販売や継続講座の需要を判断する。</p></section>
+</body></html>

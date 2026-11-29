@@ -58,7 +58,7 @@ export function createApp(options = {}) {
       } catch { return send(503, { status: 'unavailable' }); }
       finally { clearTimeout(timer); }
     }
-    const adminRoute = url.pathname === '/admin' || url.pathname === '/api/applications';
+    const adminRoute = ['/admin', '/api/applications', '/admin/revenue', '/admin/revenue.js', '/admin/revenue.css'].includes(url.pathname);
     if (privateSite || adminRoute) {
       res.setHeader('Cache-Control', 'no-store');
       if (!adminPassword) return send(503, { error: '管理者パスワードが設定されていません。' });
@@ -107,7 +107,7 @@ export function createApp(options = {}) {
         return send(201, { message: '無料相談のお申込みを受け付けました。' });
       } catch (error) { if (reserved) record.count--; return send(error instanceof SyntaxError ? 400 : 500, { error: error instanceof SyntaxError ? '入力形式をご確認ください。' : '保存できませんでした。時間をおいて再度お試しください。' }); }
     }
-    const files = { '/': ['index.html', 'text/html'], '/styles.css': ['styles.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'], '/admin': ['admin.html', 'text/html'], '/admin.js': ['admin.js', 'text/javascript'] };
+    const files = { '/': ['index.html', 'text/html'], '/styles.css': ['styles.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'], '/admin': ['admin.html', 'text/html'], '/admin.js': ['admin.js', 'text/javascript'], '/admin/revenue': ['revenue.html', 'text/html'], '/admin/revenue.js': ['revenue.js', 'text/javascript'], '/admin/revenue.css': ['revenue.css', 'text/css'] };
     if (req.method !== 'GET' || !files[url.pathname]) return send(404, { error: 'ページが見つかりません。' });
     const [file, type] = files[url.pathname];
     res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` }); res.end(readFileSync(path.join(root, 'public', file)));
