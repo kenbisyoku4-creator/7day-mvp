@@ -33,6 +33,21 @@ test('申込の保存・認証・再起動後の永続化', async () => {
     assert.equal((await post(running.base, valid)).status, 429);
   } finally { await stop(running.app); rmSync(dir, { recursive: true, force: true }); }
 });
+test('講座運営画面と関連ファイルは既存の管理者認証で保護する', async () => {
+  const { app, base } = await start({ dbPath: ':memory:', adminPassword: 'test-password' });
+  try {
+    const admin = await fetch(base + '/admin', { headers: auth });
+    assert.match(await admin.text(), /href="\/admin\/revenue"/);
+    for (const [route, type] of [['/admin/revenue', 'text/html'], ['/admin/revenue.js', 'text/javascript'], ['/admin/revenue.css', 'text/css']]) {
+      assert.equal((await fetch(base + route)).status, 401);
+      const res = await fetch(base + route, { headers: auth });
+      assert.equal(res.status, 200);
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+      assert.equal(res.headers.get('content-type'), type + '; charset=utf-8');
+    }
+  } finally { await stop(app); }
+});
+
 test('管理者パスワード未設定時は情報を公開しない', async () => {
   const { app, base } = await start({ dbPath: ':memory:', adminPassword: '' });
   try { assert.equal((await fetch(base + '/api/applications')).status, 503); assert.equal((await fetch(base + '/admin')).status, 503); }
